@@ -25,5 +25,9 @@ dist-ssr
 *.sln
 *.sw?
 .env
-./backend/.env
-./backend/node_modules/
+/frontend/.env
+/frontend/node_modules/
+/frontend/dist
+
+/backend/.env
+/backend/node_modules/
