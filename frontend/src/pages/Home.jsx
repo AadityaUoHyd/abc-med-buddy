@@ -1,5 +1,3 @@
-
-
 import { Link } from "react-router-dom";
 import { createPageUrl } from "@/utils";
 import { Button } from "@/components/ui/button";
@@ -20,6 +18,7 @@ import {
 } from "lucide-react";
 import { motion } from "framer-motion";
 import { useSelector } from "react-redux";
+import { useState, useEffect } from "react";
 import Layout from "@/components/comp/Layout";
 
 const services = [
@@ -67,9 +66,21 @@ const features = [
 
 export default function Home() {
     const { user } = useSelector((state) => state.user);
+
+    // Slider state
+    const images = ["/1.png", "/2.png", "/3.png", "/4.png", "5.png"];
+    const [currentIndex, setCurrentIndex] = useState(0);
+
+    useEffect(() => {
+        const interval = setInterval(() => {
+            setCurrentIndex((prevIndex) => (prevIndex + 1) % images.length);
+        }, 4000); // Auto-slide every 4 seconds
+
+        return () => clearInterval(interval);
+    }, [images.length]);
+
     return (
         <Layout>
-
             <div className="overflow-hidden">
                 {/* Hero Section */}
                 <section className="relative bg-gradient-to-br from-blue-600 via-blue-500 to-cyan-500 text-white overflow-hidden">
@@ -119,11 +130,34 @@ export default function Home() {
                             >
                                 <div className="relative">
                                     <div className="absolute inset-0 bg-gradient-to-br from-blue-400/30 to-cyan-400/30 rounded-3xl blur-3xl" />
-                                    <img
-                                        src="https://images.unsplash.com/photo-1527689368864-3a821dbccc34?w=600&h=400&fit=crop"
-                                        alt="Medical Care"
-                                        className="relative rounded-3xl shadow-2xl w-full object-cover"
-                                    />
+                                    <div className="relative overflow-hidden rounded-3xl shadow-2xl h-[400px] md:h-[500px]">
+                                        <motion.div
+                                            className="flex h-full"
+                                            animate={{ x: `-${currentIndex * 100}%` }}
+                                            transition={{ duration: 0.7, ease: "easeInOut" }}
+                                        >
+                                            {images.map((src, idx) => (
+                                                <img
+                                                    key={idx}
+                                                    src={`${src}?w=600&h=400&fit=crop`}
+                                                    alt={`Medical Care Slide ${idx + 1}`}
+                                                    className="w-full h-full flex-shrink-0 object-cover"
+                                                />
+                                            ))}
+                                        </motion.div>
+                                    </div>
+                                    {/* Slider Dots */}
+                                    <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex space-x-2 z-10">
+                                        {images.map((_, idx) => (
+                                            <button
+                                                key={idx}
+                                                onClick={() => setCurrentIndex(idx)}
+                                                className={`w-3 h-3 rounded-full transition-all duration-300 ${
+                                                    currentIndex === idx ? "bg-white scale-110" : "bg-white/50 hover:bg-white/75"
+                                                }`}
+                                            />
+                                        ))}
+                                    </div>
                                 </div>
                             </motion.div>
                         </div>

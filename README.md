@@ -1,144 +1,121 @@
-# ABC MED BUDDY FRONTEND
+# ABC Med Buddy Frontend
 
-#📋 Overview
-'ABC Med Buddy' is a robust, scalable backend API for a modern hospital management system. Built with Node.js, Express.js, and MongoDB, it handles user authentication, doctor profiles, department management, and appointment scheduling. Designed for healthcare providers, it supports roles like admins, doctors, and patients, ensuring secure data handling and efficient workflows.
+![Homepage](./screenshots/screenshot.png)
 
-## Key Features
-User Authentication & Roles: JWT-based auth for patients, doctors, and admins.
-Doctor Management: Profiles with qualifications, availability, and department assignments.
-Department Handling: Centralized dept info with doctor counts and contacts.
-Appointment System: Booking, scheduling, and notifications (expandable).
-Admin Dashboard: User/doctor oversight, permissions, and data seeding.
-Security: Password hashing (bcrypt), CORS, input validation.
-Scalability: Mongoose ODM for MongoDB, modular routes.
+## 📋 Overview
+ABC Med Buddy Frontend is a modern, responsive single-page application (SPA) built with React.js for the ABC Med Buddy hospital management system. It provides an intuitive user interface for patients, doctors, and admins to interact with the backend API. Featuring seamless navigation, real-time updates, and engaging animations, it ensures a patient-centered experience while integrating securely with the Node.js/Express/MongoDB backend.
+
+### Key Features
+- **Responsive Design**: Mobile-first UI with Tailwind CSS for seamless access across devices.
+- **User Authentication**: Secure login/register flows for patients, doctors, and admins using JWT.
+- **Dashboard & Profiles**: Personalized views for appointments, doctor profiles, and department browsing.
+- **Appointment Booking**: Interactive calendar and scheduling with availability checks.
+- **Animations & UX**: Smooth transitions with Framer Motion for engaging interactions.
+- **State Management**: Redux for global state handling (user auth, data fetching).
+- **Component Library**: Reusable UI elements via shadcn/ui for consistency.
+- **Routing**: Dynamic navigation with React Router for multi-page feel.
 
 ## 🛠 Tech Stack
-
-## Runtime: Node.js (v18+)
-Framework: Express.js
-Database: MongoDB (with Mongoose)
-Auth: JWT, bcryptjs
-Middleware: CORS, body-parser, cookie-parser
-Environment: dotenv for config
-Testing: (Add Jest/Supertest as needed)
+- **Framework**: React.js (v18+)
+- **State Management**: Redux Toolkit
+- **Styling**: Tailwind CSS
+- **Animations**: Framer Motion
+- **Routing**: React Router DOM
+- **Icons/UI**: Lucide React, shadcn/ui components
+- **Build Tool**: Vite (or Create React App)
+- **Other**: Axios for API calls, React Hook Form for forms
 
 ## 🚀 Quick Start
-Prerequisites
-Node.js ≥ 18
-MongoDB (local or Atlas)
-Git
 
-## Installation
+### Prerequisites
+- Node.js ≥ 18
+- Yarn or npm
+- Git
 
-Clone the repo:Bashgit clone https://github.com/yourusername/abc-medbuddy-backend.git
-cd abc-medbuddy-backend
-Install dependencies:Bashnpm install
-Set up environment variables:
-Create .env file in root:textPORT=8000
-MONGODB_URI=mongodb://localhost:27017/abcmedbuddy  # Or your Atlas URI
-JWT_SECRET=your_jwt_secret_here
-FRONTEND_API=http://localhost:3000  # Your frontend URL
-Seed initial data (runs on startup):
-Default Admin: admin@abcmedbuddy.com / Admin#123
-(Doctors/Depts: Uncomment in index.js if needed)
+### Installation
+1. Clone the repo:
+   ```bash
+   git clone https://github.com/yourusername/abc-medbuddy-frontend.git
+   cd abc-medbuddy-frontend
+   ```
 
-## Run the server:Bashnpm startServer runs on http://localhost:8000.
+2. Install dependencies:
+   ```bash
+   npm install
+   # or yarn install
+   ```
 
-API Endpoints
+3. Set up environment variables:
+   Create `.env` file in root (for API integration):
+   ```
+   VITE_API_URL=http://localhost:8000/api  # Backend URL
+   VITE_JWT_SECRET=your_jwt_secret_here    # For dev (not needed in prod)
+   ```
 
+4. Run the development server:
+   ```
+   npm i
+   npm run build
+   npm run dev
+   ```
+   App runs on `http://localhost:5173`
 
+### Backend Integration
+- Ensure the [ABC Med Buddy Backend](https://github.com/AadityaUoHyd/abc-medbuddy-backend) is running on when 
+``` 
+npm i
+npm start
 
+```
+ `http://localhost:8000`.
+- Test auth flows: Default admin login `admin@abcmedbuddy.com` / `Admin#123`.
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-MethodEndpointDescriptionAuth RequiredPOST/api/user/registerRegister new patientNoPOST/api/user/loginUser login (JWT)NoGET/api/doctor/profileGet doctor detailsYes (Doctor)GET/api/departmentList departmentsNoPOST/api/admin/doctorsCreate doctor (admin only)Yes (Admin)
-Base URL: http://localhost:8000/api
-For full docs, see Postman Collection or run npm run docs.
-📁 Project Structure
-textabc-medbuddy-backend/
+## 📁 Project Structure
+```
+abc-medbuddy-frontend/
+├── public/          # Static assets (images, favicon)
 ├── src/
-│   ├── db/          # MongoDB connection
-│   ├── models/      # Mongoose schemas (User, Doctor, Department, Admin)
-│   ├── routes/      # Express routes (user, doctor, admin, department)
-│   ├── utils/       # Helpers (error.js, data seeds)
-│   └── middleware/  # Auth, validation (if added)
-├── utils/           # Seed data (doctorsData.js, deptData.js)
+│   ├── components/  # Reusable UI (Layout, Button, Card)
+│   ├── pages/       # Route-based pages (Home, Login, Appointments)
+│   ├── store/       # Redux slices (user, appointments)
+│   ├── utils/       # Helpers (api.js, createPageUrl.js)
+│   ├── App.jsx      # Root component & routing
+│   └── main.jsx     # Entry point
 ├── .env             # Environment vars
-├── index.js         # Entry point
+├── vite.config.js   # Build config (if using Vite)
+├── tailwind.config.js # Tailwind setup
 └── package.json
-🔒 Security
+```
 
-Password Hashing: bcryptjs (10 salt rounds).
-JWT: Signed tokens for sessions.
-CORS: Configured for frontend only.
-Validation: Schema-level with Mongoose.
-Rate Limiting: Add express-rate-limit for production.
+## 🔒 Security
+- **Client-Side Auth**: JWT tokens stored securely (HttpOnly cookies or localStorage with caveats—use secure practices).
+- **API Calls**: Axios interceptors for auth headers and error handling.
+- **Input Validation**: Form libraries like React Hook Form with Zod schema validation.
+- **CORS**: Handled backend-side; frontend proxies dev requests.
+- **Best Practices**: No sensitive data in bundles; use environment vars for API keys.
 
-🧪 Testing
-Bashnpm test  # Run tests (setup Jest if needed)
-📈 Deployment
 
-Heroku/Vercel: Push to Git, set env vars.
-Docker: See Dockerfile (add if needed):dockerfileFROM node:18
-WORKDIR /app
-COPY . .
-RUN npm install
-CMD ["npm", "start"]
-MongoDB: Use Atlas for cloud.
+## 📈 Deployment
+- **Vercel/Netlify**: Connect Git repo, ensure keeping .env file
+- **Build & Deploy**:
+  ```bash
+  npm run build  # Generates `dist/` folder
+  # Deploy `dist/` to hosting platform
+  ```
 
-🤝 Contributing
 
-Fork the repo.
-Create a feature branch (git checkout -b feature/amazing-feature).
-Commit changes (git commit -m 'Add amazing feature').
-Push to branch (git push origin feature/amazing-feature).
-Open a Pull Request.
+## 🤝 Contributing
+1. Fork the repo.
+2. Create a feature branch (`git checkout -b feature/amazing-feature`).
+3. Commit changes (`git commit -m 'Add amazing feature'`).
+4. Push to branch (`git push origin feature/amazing-feature`).
+5. Open a Pull Request.
 
-Guidelines
+### Guidelines
+- Follow ESLint/Prettier (run `npm run lint` before commit).
+- Add tests for new components/features.
+- Update docs/README for user-facing changes.
+- Ensure responsive design and accessibility (ARIA labels).
 
-Follow ESLint (run npm run lint).
-Write tests for new features.
-Update README for changes.
 
-📄 License
-MIT License - see LICENSE file.
-🙏 Acknowledgments
-
-Inspired by hospital management systems.
-Icons: Heroicons / Font Awesome.
-Thanks to xAI for Grok assistance!
+---
